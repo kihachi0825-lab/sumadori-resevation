@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>脳波ドリンク体験 予約状況 | SUMADORI BAR Meets</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #0a0a0a;
+      --white:   #ffffff;
+      --subtle:  #f7f7f7;
+      --border:  #e8e8e8;
+      --muted:   #999999;
+      --secondary: #555555;
+
+      --ok-bg:   #f0faf4; --ok-fg:  #166534; --ok-br:  #bbf7d0;
+      --few-bg:  #fffbeb; --few-fg: #92400e; --few-br: #fde68a;
+      --full-bg: #fef2f2; --full-fg:#991b1b; --full-br:#fecaca;
+    }
+
+    body {
+      font-family: -apple-system, 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      font-size: 14px;
+      line-height: 1.6;
+      padding-bottom: 80px;
+    }
+
+    /* ── Header ── */
+    .hdr {
+      background: var(--black);
+      color: var(--white);
+      padding: 28px 20px 24px;
+    }
+    .hdr-inner { max-width: 720px; margin: 0 auto; }
+    .hdr-eye {
+      font-size: 10px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      opacity: .55;
+      margin-bottom: 8px;
+    }
+    .hdr-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .hdr-meta { font-size: 12px; opacity: .65; line-height: 1.9; }
+
+    /* ── Content ── */
+    .wrap { max-width: 720px; margin: 0 auto; padding: 24px 20px 32px; }
+
+    /* ── Info card ── */
+    .info-card {
+      background: var(--subtle);
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-size: 13px;
+      color: var(--secondary);
+      line-height: 1.85;
+      margin-bottom: 28px;
+    }
+    .info-card strong { color: var(--black); }
+
+    /* ── Section label ── */
+    .sec-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* ── Legend ── */
+    .legend {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--secondary); }
+    .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .dot.ok   { background: #16a34a; }
+    .dot.few  { background: #d97706; }
+    .dot.full { background: #dc2626; }
+
+    /* ── Week group ── */
+    .week { margin-bottom: 28px; }
+    .week-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    /* ── Day card ── */
+    .day-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .day-hdr {
+      background: var(--subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .day-dow { font-size: 11px; font-weight: 400; color: var(--muted); }
+
+    /* ── Slot row ── */
+    .slot {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .slot:last-child { border-bottom: none; }
+
+    .slot-time {
+      font-size: 15px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      min-width: 52px;
+    }
+    .slot-bar-wrap { flex: 1; }
+    .slot-bar {
+      height: 5px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 3px;
+    }
+    .slot-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width .3s ease;
+    }
+    .slot-count { font-size: 11px; color: var(--muted); }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .badge.ok   { background: var(--ok-bg);   color: var(--ok-fg);   border: 1px solid var(--ok-br); }
+    .badge.few  { background: var(--few-bg);  color: var(--few-fg);  border: 1px solid var(--few-br); }
+    .badge.full { background: var(--full-bg); color: var(--full-fg); border: 1px solid var(--full-br); }
+
+    /* ── Status bar ── */
+    .status-bar {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .status-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--muted);
+      flex-shrink: 0;
+    }
+    .status-dot.live { background: #16a34a; animation: pulse 2s infinite; }
+    @keyframes pulse {
+      0%,100% { opacity: 1; }
+      50%      { opacity: .4; }
+    }
+
+    /* ── Notice ── */
+    .notice {
+      background: #fffbeb;
+      border: 1px solid var(--few-br);
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-size: 12px;
+      color: var(--few-fg);
+      margin-bottom: 18px;
+    }
+
+    /* ── Sticky CTA ── */
+    .cta-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: white;
+      border-top: 1px solid var(--border);
+      padding: 12px 20px;
+      z-index: 100;
+    }
+    .cta-inner { max-width: 720px; margin: 0 auto; }
+    .btn-rsv {
+      display: block;
+      background: var(--black);
+      color: white;
+      text-align: center;
+      text-decoration: none;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: .02em;
+      transition: background .15s;
+    }
+    .btn-rsv:hover { background: #333; }
+    .btn-rsv.disabled {
+      background: var(--muted);
+      cursor: default;
+      pointer-events: none;
+    }
+
+    /* ── Loading ── */
+    #loading { text-align: center; color: var(--muted); padding: 40px 0; font-size: 13px; }
+  </style>
+</head>
+<body>
+
+<!-- ================================================================
+     設定（ここを書き換えてください）
+     ================================================================ -->
+<script>
+const CONFIG = {
+  // スプレッドシート「予約管理」シートをWebに公開したCSV URL
+  sheetsUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQSax8U6pmPAjfBcGKCbixhHs_FEttfF6KIsIqJAogQekyA2jf5SwmFIHf8CHdS2_EAgZXhSJDDWiEj/pub?gid=1341440580&single=true&output=csv',
+  // Googleフォームの回答URL
+  formUrl:   'https://docs.google.com/forms/d/e/1FAIpQLSdviTcka1mqsu2M88up0JfqEjlVjkdGRkmXYBPsZLz_QSVAIA/viewform',
+  capacity:  3,
+  refreshInterval: 60000, // 1分ごとに更新
+};
+</script>
+<!-- ================================================================ -->
+
+<header class="hdr">
+  <div class="hdr-inner">
+    <div class="hdr-eye">SUMADORI BAR Meets × AQI</div>
+    <h1 class="hdr-title">脳波ドリンク体験<br>予約・空き状況</h1>
+    <div class="hdr-meta">
+      📍 SUMADORI BAR Meets（渋谷）<br>
+      🗓 2026年6月2日〜6月25日（火・水・木）<br>
+      🕑 17:00 / 18:00 / 19:00 スタートの3枠
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="info-card">
+    <strong>こんな体験ができます</strong><br>
+    脳波センサーをつけて3種類のドリンクを飲み比べ。データ解析で
+    <strong>あなたが一番リラックスできる味</strong> をお知らせします。<br>
+    体験時間の目安：<strong>約15〜20分</strong> ／
+    参加費：<strong>800円（学割特別価格）</strong><br>
+    アンケート回答者には <strong>お好みの商品を1本プレゼント</strong>
+  </div>
+
+  <p class="sec-label">予約状況</p>
+
+  <div class="legend">
+    <div class="legend-item"><span class="dot ok"></span>予約可能</div>
+    <div class="legend-item"><span class="dot few"></span>残りわずか（1席）</div>
+    <div class="legend-item"><span class="dot full"></span>満席</div>
+  </div>
+
+  <div id="notice-area"></div>
+  <div id="loading">予約状況を確認中…</div>
+  <div id="slots"></div>
+  <div class="status-bar">
+    <span class="status-dot" id="status-dot"></span>
+    <span id="status-text">—</span>
+  </div>
+
+</div>
+
+<div class="cta-bar">
+  <div class="cta-inner">
+    <a href="#" class="btn-rsv disabled" id="btn-rsv">予約フォームへ →</a>
+  </div>
+</div>
+
+<script>
+// ── スロット定義（日程を変える場合はここを編集）──────────────────
+const WEEKS = [
+  { label: '第1週', days: [
+    { label: '6月2日', dow: '火' },
+    { label: '6月3日', dow: '水' },
+    { label: '6月4日', dow: '木' },
+  ]},
+  { label: '第2週', days: [
+    { label: '6月9日',  dow: '火' },
+    { label: '6月10日', dow: '水' },
+    { label: '6月11日', dow: '木' },
+  ]},
+  { label: '第3週', days: [
+    { label: '6月16日', dow: '火' },
+    { label: '6月17日', dow: '水' },
+    { label: '6月18日', dow: '木' },
+  ]},
+  { label: '第4週', days: [
+    { label: '6月23日', dow: '火' },
+    { label: '6月24日', dow: '水' },
+    { label: '6月25日', dow: '木' },
+  ]},
+];
+const TIMES = ['17:00', '18:00', '19:00'];
+
+// スロットキー：Googleフォームの選択肢と完全一致させること
+function key(day, time) {
+  return `${day.label}（${day.dow}） ${time}`;
+}
+
+// ── CSV パース ─────────────────────────────────────────────────────
+function parseCsv(text) {
+  const map = {};
+  const lines = text.trim().split(/\r?\n/);
+  const start = (lines[0].includes('スロット') || lines[0].toLowerCase().includes('slot')) ? 1 : 0;
+  for (let i = start; i < lines.length; i++) {
+    const [k, v] = lines[i].split(',').map(s => s.trim().replace(/^"|"$/g, ''));
+    if (k) map[k] = parseInt(v) || 0;
+  }
+  return map;
+}
+
+// ── データ取得（Google Sheets CSV → CORSプロキシ fallback） ───────
+async function fetchBookings() {
+  if (!CONFIG.sheetsUrl || CONFIG.sheetsUrl === 'YOUR_SHEETS_CSV_URL') return null;
+  const urls = [
+    CONFIG.sheetsUrl,
+    'https://corsproxy.io/?' + encodeURIComponent(CONFIG.sheetsUrl),
+    'https://api.allorigins.win/raw?url=' + encodeURIComponent(CONFIG.sheetsUrl),
+  ];
+  for (const url of urls) {
+    try {
+      const r = await fetch(url, { cache: 'no-store' });
+      if (r.ok) return parseCsv(await r.text());
+    } catch (_) {}
+  }
+  return 'error';
+}
+
+// ── ステータス判定 ─────────────────────────────────────────────────
+function status(booked, cap) {
+  if (booked >= cap)     return 'full';
+  if (booked >= cap - 1) return 'few';
+  return 'ok';
+}
+function badgeText(st, remaining) {
+  if (st === 'full') return '満席';
+  if (st === 'few')  return `残り${remaining}席`;
+  return `残り${remaining}席`;
+}
+function fillColor(st) {
+  return st === 'full' ? '#dc2626' : st === 'few' ? '#d97706' : '#16a34a';
+}
+
+// ── 描画 ──────────────────────────────────────────────────────────
+function render(map) {
+  const isLive = map !== null && map !== 'error';
+  const isErr  = map === 'error';
+
+  document.getElementById('loading').style.display = 'none';
+
+  // 通知エリア
+  const noticeEl = document.getElementById('notice-area');
+  if (isErr) {
+    noticeEl.innerHTML = `<div class="notice">⚠️ 予約状況の取得に失敗しました。しばらくしてから再読み込みしてください。</div>`;
+  } else if (!isLive) {
+    noticeEl.innerHTML = `<div class="notice">⚠️ デモ表示中（管理者設定未完了）。実際の予約数は反映されていません。</div>`;
+  } else {
+    noticeEl.innerHTML = '';
+  }
+
+  let html = '';
+  for (const week of WEEKS) {
+    html += `<div class="week"><div class="week-label">${week.label}</div>`;
+    for (const day of week.days) {
+      html += `<div class="day-card">
+        <div class="day-hdr">
+          <span>${day.label}</span>
+          <span class="day-dow">（${day.dow}）</span>
+        </div>`;
+      for (const t of TIMES) {
+        const k = key(day, t);
+        const booked = isLive ? (map[k] || 0) : 0;
+        const rem = Math.max(0, CONFIG.capacity - booked);
+        const st = status(booked, CONFIG.capacity);
+        const pct = Math.min(100, (booked / CONFIG.capacity) * 100).toFixed(0);
+        html += `<div class="slot">
+          <div class="slot-time">${t}</div>
+          <div class="slot-bar-wrap">
+            <div class="slot-bar">
+              <div class="slot-fill" style="width:${pct}%;background:${fillColor(st)}"></div>
+            </div>
+            <div class="slot-count">${booked} / ${CONFIG.capacity} 名</div>
+          </div>
+          <div class="badge ${st}">${badgeText(st, rem)}</div>
+        </div>`;
+      }
+      html += `</div>`; // day-card
+    }
+    html += `</div>`; // week
+  }
+  document.getElementById('slots').innerHTML = html;
+}
+
+// ── ステータス表示 ─────────────────────────────────────────────────
+function setStatus(live, nextSec) {
+  const dot  = document.getElementById('status-dot');
+  const text = document.getElementById('status-text');
+  const now  = new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' });
+  if (live === true) {
+    dot.className = 'status-dot live';
+    text.textContent = `最終更新 ${now} ／ ${nextSec}秒後に自動更新`;
+  } else if (live === 'error') {
+    dot.className = 'status-dot';
+    text.textContent = `更新失敗 — ${now}`;
+  } else {
+    dot.className = 'status-dot';
+    text.textContent = 'デモ表示中';
+  }
+}
+
+// ── メインループ ──────────────────────────────────────────────────
+let countdownTimer = null;
+
+async function refresh() {
+  const map = await fetchBookings();
+  render(map);
+
+  // フォームボタン
+  const btn = document.getElementById('btn-rsv');
+  if (CONFIG.formUrl && CONFIG.formUrl !== 'YOUR_GOOGLE_FORM_URL') {
+    btn.href = CONFIG.formUrl;
+    btn.classList.remove('disabled');
+  }
+
+  const live = map !== null ? (map === 'error' ? 'error' : true) : false;
+  let remaining = CONFIG.refreshInterval / 1000;
+  setStatus(live, remaining);
+
+  clearInterval(countdownTimer);
+  countdownTimer = setInterval(() => {
+    remaining -= 10;
+    if (remaining > 0) setStatus(live, remaining);
+  }, 10000);
+
+  setTimeout(() => {
+    clearInterval(countdownTimer);
+    refresh();
+  }, CONFIG.refreshInterval);
+}
+
+refresh();
+</script>
+</body>
+</html>
