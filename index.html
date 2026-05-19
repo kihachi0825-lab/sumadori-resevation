@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>脳波ドリンク体験 予約状況 | SUMADORI BAR Meets</title>
+  <title>脳波デバイスを使った新感覚テイスティング | SUMADORI Meets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -31,26 +33,39 @@
 
     /* ── Header ── */
     .hdr {
-      background: var(--black);
+      background: linear-gradient(135deg, #FF4E88 0%, #FF9A3C 40%, #FFCB00 70%, #7FE0FF 100%);
       color: var(--white);
-      padding: 28px 20px 24px;
+      padding: 16px 20px;
     }
-    .hdr-inner { max-width: 720px; margin: 0 auto; }
+    .hdr-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
     .hdr-eye {
-      font-size: 10px;
+      font-size: 11px;
       letter-spacing: .15em;
       text-transform: uppercase;
-      opacity: .55;
-      margin-bottom: 8px;
-    }
-    .hdr-title {
-      font-size: 24px;
       font-weight: 700;
-      letter-spacing: -.02em;
-      line-height: 1.2;
-      margin-bottom: 12px;
+      color: rgba(255,255,255,0.9);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.2);
     }
-    .hdr-meta { font-size: 12px; opacity: .65; line-height: 1.9; }
+    .hdr-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      background: rgba(255,255,255,0.22);
+      border: 1.5px solid rgba(255,255,255,0.55);
+      border-radius: 20px;
+      padding: 5px 14px;
+      letter-spacing: .03em;
+      transition: background .15s;
+      white-space: nowrap;
+    }
+    .hdr-link:hover { background: rgba(255,255,255,0.35); }
 
     /* ── Content ── */
     .wrap { max-width: 720px; margin: 0 auto; padding: 24px 20px 32px; }
@@ -228,6 +243,143 @@
 
     /* ── Loading ── */
     #loading { text-align: center; color: var(--muted); padding: 40px 0; font-size: 13px; }
+
+    /* ── Event Banner ── */
+    .event-banner {
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+      font-family: 'Noto Sans JP', 'Hiragino Sans', 'Meiryo', sans-serif;
+    }
+
+    .banner-hero {
+      background: linear-gradient(135deg, #FF4E88 0%, #FF9A3C 40%, #FFCB00 70%, #7FE0FF 100%);
+      padding: 22px 24px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .banner-deco {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.22);
+    }
+    .bd1 { width: 140px; height: 140px; top: -50px; right: -30px; }
+    .bd2 { width: 80px;  height: 80px;  bottom: -30px; left: 40px; }
+    .bd3 { width: 50px;  height: 50px;  top: 10px; left: 160px; }
+    .banner-sparkle {
+      position: absolute;
+      color: rgba(255,255,255,0.75);
+      font-size: 18px;
+    }
+    .bs1 { top: 12px; left: 20px; }
+    .bs2 { bottom: 14px; right: 60px; font-size: 13px; }
+    .bs3 { top: 14px; right: 80px; font-size: 11px; }
+
+    .banner-label {
+      position: relative;
+      z-index: 2;
+      display: inline-block;
+      background: rgba(255,255,255,0.25);
+      border: 1.5px solid rgba(255,255,255,0.6);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      padding: 3px 14px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .banner-hero-title {
+      position: relative;
+      z-index: 2;
+      font-size: 20px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.35;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.18);
+    }
+    .banner-hero-sub {
+      position: relative;
+      z-index: 2;
+      font-size: 12px;
+      color: rgba(255,255,255,0.8);
+      margin-top: 6px;
+      letter-spacing: 1px;
+    }
+
+    .banner-body {
+      background: linear-gradient(135deg, #FFF0F7, #FFF8E0);
+      padding: 18px 20px 16px;
+    }
+    .banner-desc {
+      font-size: 13px;
+      line-height: 1.85;
+      color: #333;
+      border-left: 4px solid #FF4E88;
+      padding-left: 14px;
+      margin-bottom: 14px;
+    }
+    .banner-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .banner-feature {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border-radius: 10px;
+      padding: 10px 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border: 1px solid #eee;
+    }
+    .bf-emoji { font-size: 22px; flex-shrink: 0; }
+    .bf-body strong { display: block; font-size: 12px; font-weight: 700; color: #222; }
+    .bf-body span   { font-size: 11px; color: #666; line-height: 1.4; }
+
+    /* ── Age badge ── */
+    .banner-age-badge {
+      position: relative;
+      z-index: 2;
+      display: inline-block;
+      background: rgba(0,0,0,0.35);
+      border: 1.5px solid rgba(255,255,255,0.5);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 20px;
+      margin-top: 8px;
+      letter-spacing: .04em;
+    }
+
+    /* ── Contact note ── */
+    .contact-note {
+      margin-top: 12px;
+      border-top: 1px solid rgba(255,78,136,0.2);
+      padding-top: 10px;
+      font-size: 11px;
+      color: #888;
+      line-height: 1.7;
+    }
+    .contact-note a { color: #666; text-underline-offset: 2px; }
+
+    /* ── Banner date strip ── */
+    .banner-date {
+      margin-top: 12px;
+      background: linear-gradient(90deg, #FF4E88, #FF9A3C);
+      border-radius: 12px;
+      padding: 13px 16px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .banner-date-row { display: flex; align-items: center; gap: 8px; opacity: .95; }
   </style>
 </head>
 <body>
@@ -249,25 +401,70 @@ const CONFIG = {
 
 <header class="hdr">
   <div class="hdr-inner">
-    <div class="hdr-eye">SUMADORI BAR Meets × AQI</div>
-    <h1 class="hdr-title">脳波ドリンク体験<br>予約・空き状況</h1>
-    <div class="hdr-meta">
-      📍 SUMADORI BAR Meets（渋谷）<br>
-      🗓 2026年6月9日〜7月2日（火・水・木）<br>
-      🕑 17:00 / 18:00 / 19:00 スタートの3枠
-    </div>
+    <div class="hdr-eye">SUMADORI Meets</div>
+    <a href="https://sumadori-meets.jp/" target="_blank" rel="noopener" class="hdr-link">SUMADORI Meetsとは →</a>
   </div>
 </header>
 
 <div class="wrap">
 
-  <div class="info-card">
-    <strong>こんな体験ができます</strong><br>
-    脳波センサーをつけて3種類のドリンクを飲み比べ。データ解析で
-    <strong>あなたが一番リラックスできる味</strong> をお知らせします。<br>
-    体験時間の目安：<strong>約15〜20分</strong> ／
-    参加費：<strong>800円（学割特別価格）</strong><br>
-    アンケート回答者には <strong>お好みの商品を1本プレゼント</strong>
+  <div class="event-banner">
+    <div class="banner-hero">
+      <div class="banner-deco bd1"></div>
+      <div class="banner-deco bd2"></div>
+      <div class="banner-deco bd3"></div>
+      <span class="banner-sparkle bs1">✦</span>
+      <span class="banner-sparkle bs2">★</span>
+      <span class="banner-sparkle bs3">✦</span>
+      <div class="banner-label">✦ NEW EXPERIENCE ✦</div>
+      <div class="banner-age-badge">20歳以上限定イベント</div>
+      <div class="banner-hero-title">脳波デバイスを使った新感覚テイスティング</div>
+      <!--div class="banner-hero-sub">脳が恋する一杯との出会い — SUMADORI Meets × AQI</div-->
+    </div>
+    <div class="banner-body">
+      <div class="banner-desc">
+        脳波センサーをつけて、ノンアルドリンク3種を飲み比べ。脳波データを解析して、<strong>あなたがリラックスするドリンクを分析</strong>します！<br>
+        事後アンケートにご協力いただいた方には、分析結果にもとづき<strong>商品を1本プレゼント！</strong>
+      </div>
+      <div class="banner-features">
+        <div class="banner-feature">
+          <div class="bf-emoji">🧠</div>
+          <div class="bf-body">
+            <strong>脳波リアルタイム計測</strong>
+            <span>最先端デバイスであなたの脳波を可視化</span>
+          </div>
+        </div>
+        <div class="banner-feature">
+          <div class="bf-emoji">🍹</div>
+          <div class="bf-body">
+            <strong>ノンアル3種 飲み比べ</strong>
+            <span>ノンアルドリンクを脳波データで比較</span>
+          </div>
+        </div>
+        <div class="banner-feature">
+          <div class="bf-emoji">⏱️</div>
+          <div class="bf-body">
+            <strong>所要時間 約15〜20分</strong>
+            <span>学生 800円 / 一般 1,000円</span>
+          </div>
+        </div>
+        <div class="banner-feature">
+          <div class="bf-emoji">🎁</div>
+          <div class="bf-body">
+            <strong>商品プレゼント</strong>
+            <span>アンケート回答者にお好みの1本を贈呈</span>
+          </div>
+        </div>
+      </div>
+      <div class="banner-date">
+        <div class="banner-date-row">📍 SUMADORI Meets（表参道）</div>
+        <div class="banner-date-row">🗓 2026年6月9日〜7月2日（火・水・木）</div>
+        <div class="banner-date-row">🕑 17:00 / 18:00 / 19:00 スタートの3枠</div>
+      </div>
+      <div class="contact-note">
+        お問い合わせ：牛久保（<a href="mailto:ushikubo.kihachi@dentsudigital.co.jp">ushikubo.kihachi@dentsudigital.co.jp</a>）
+      </div>
+    </div>
   </div>
 
   <p class="sec-label">予約状況</p>
@@ -285,6 +482,7 @@ const CONFIG = {
     <span class="status-dot" id="status-dot"></span>
     <span id="status-text">—</span>
   </div>
+
 
 </div>
 
